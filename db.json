@@ -14,6 +14,7 @@
       "name": "Cricket Bat",
       "category": "cricket",
       "price": 2500,
+      "rating": 4.5,
       "audience": "men",
       "description": "Premium cricket bat for practice and matches.",
       "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTw9kziaral866UsFux9zbQQXNpO-6ewt1xLdgRbp0rd7lM-DhKnB3fdFKD&s=10"
@@ -2312,6 +2313,15 @@
       "audience": "kids",
       "description": "Impact resistant knee pads, elbow pads, and wrist guards with adjustable elastic straps.",
       "image": "https://images.unsplash.com/photo-1579952363873-27f3bade9f55?auto=format&fit=crop&w=600&q=80"
+    },
+    {
+      "name": "Cricket jearsy",
+      "category": "cricket",
+      "audience": "men",
+      "price": 899,
+      "image": "https://i.pinimg.com/736x/5c/34/42/5c34423d580b778ebdca8d03d454a680.jpg",
+      "description": "No description provided.",
+      "id": "nnOeK9n3YnA"
     }
   ],
   "users": [
@@ -2320,7 +2330,8 @@
       "name": "minhaj",
       "email": "minhajnichu30@gmail.com",
       "phone": "9585754565",
-      "password": "123456"
+      "password": "123456",
+      "isBlocked": false
     },
     {
       "id": "vc7qIDqdKCs",
@@ -2397,6 +2408,19 @@
       "name": "hadee",
       "email": "hadee@123",
       "password": "441122",
+      "isBlocked": false
+    },
+    {
+      "id": "uMRR2y5CcK8",
+      "name": "nihal",
+      "email": "nihal@123",
+      "password": "123456",
+      "phone": "5896589656",
+      "address": {
+        "street": "wuehyfpew",
+        "city": "awper8rtu",
+        "pincode": "123456"
+      },
       "isBlocked": false
     }
   ],
@@ -2706,6 +2730,131 @@
       "status": "Delivered",
       "createdAt": "2026-11-17T10:34:14.874Z",
       "id": "_MuPG70eCoo"
+    },
+    {
+      "userId": "uMRR2y5CcK8",
+      "email": "nihal@123",
+      "customer": {
+        "name": "nihal",
+        "email": "nihal@123",
+        "phone": "5896589656"
+      },
+      "address": {
+        "street": "wuehyfpew",
+        "city": "awper8rtu",
+        "pincode": "123456"
+      },
+      "items": [
+        {
+          "id": "1",
+          "name": "Cricket Bat",
+          "category": "cricket",
+          "price": 2500,
+          "rating": 4.5,
+          "audience": "men",
+          "description": "Premium cricket bat for practice and matches.",
+          "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTw9kziaral866UsFux9zbQQXNpO-6ewt1xLdgRbp0rd7lM-DhKnB3fdFKD&s=10",
+          "quantity": 1
+        }
+      ],
+      "total": 2500,
+      "paymentMethod": "Cash on Delivery",
+      "status": "Delivered",
+      "createdAt": "2026-11-21T07:10:43.481Z",
+      "id": "etikrzhqThM"
+    },
+    {
+      "userId": "uMRR2y5CcK8",
+      "email": "nihal@123",
+      "customer": {
+        "name": "nihal",
+        "email": "nihal@123",
+        "phone": "5896589656"
+      },
+      "address": {
+        "street": "wuehyfpew",
+        "city": "awper8rtu",
+        "pincode": "123456"
+      },
+      "items": [
+        {
+          "id": "2",
+          "name": "Cricket Ball",
+          "category": "cricket",
+          "price": 500,
+          "audience": "kids",
+          "description": "Durable cricket ball for training.",
+          "image": "https://crowncricketer.com/wp-content/uploads/2024/03/kooka-speed-white.webp",
+          "quantity": 1
+        }
+      ],
+      "total": 500,
+      "paymentMethod": "Cash on Delivery",
+      "status": "Delivered",
+      "createdAt": "2026-11-21T07:11:15.447Z",
+      "id": "jPzzd1Cc0HU"
+    },
+    {
+      "userId": "uMRR2y5CcK8",
+      "email": "nihal@123",
+      "customer": {
+        "name": "nihal",
+        "email": "nihal@123",
+        "phone": "5896589656"
+      },
+      "address": {
+        "street": "wuehyfpew",
+        "city": "awper8rtu",
+        "pincode": "123456"
+      },
+      "items": [
+        {
+          "id": "3",
+          "name": "Cricket Helmet",
+          "category": "cricket",
+          "price": 1800,
+          "audience": "men",
+          "description": "Protective cricket helmet with comfortable padding.",
+          "image": "https://stanford.in/cdn/shop/files/14848_master-pro-helmet_0000_creative.jpg?v=1783508256&width=1400",
+          "quantity": 1
+        }
+      ],
+      "total": 1800,
+      "paymentMethod": "Cash on Delivery",
+      "status": "Delivered",
+      "createdAt": "2026-11-21T17:06:09.395Z",
+      "id": "1T6t4Av4ok0"
+    },
+    {
+      "userId": "uMRR2y5CcK8",
+      "email": "nihal@123",
+      "customer": {
+        "name": "nihal",
+        "email": "nihal@123",
+        "phone": "5896589656"
+      },
+      "address": {
+        "street": "wuehyfpew",
+        "city": "awper8rtu",
+        "pincode": "123456"
+      },
+      "items": [
+        {
+          "id": "66",
+          "name": "Wicket Keeping Gloves",
+          "category": "cricket",
+          "price": 1400,
+          "audience": "men",
+          "description": "Padded leather wicket-keeping gloves with rubber grip palm for secure catches.",
+          "image": "https://i.pinimg.com/736x/ff/59/2b/ff592ba4b615ba81212fca65a6b04d14.jpg",
+          "quantity": 1
+        }
+      ],
+      "total": 1400,
+      "paymentMethod": "Cash on Delivery",
+      "status": "Delivered",
+      "createdAt": "2026-12-01T09:42:07.791Z",
+      "id": "E9ZV4ghgqlY"
     }
   ],
   "$schema": "./node_modules/json-server/schema.json"

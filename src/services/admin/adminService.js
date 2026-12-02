@@ -1,10 +1,15 @@
+
 import api from "../api";
 
-// Admin login
+// ================= ADMIN LOGIN ================= //
+
 export const loginAdmin = async (email, password) => {
   try {
     const response = await api.get("/admins");
-    const admins = Array.isArray(response.data) ? response.data : [response.data];
+
+    const admins = Array.isArray(response.data)
+      ? response.data
+      : [response.data];
 
     const admin = admins.find(
       (item) =>
@@ -15,8 +20,12 @@ export const loginAdmin = async (email, password) => {
         item.role === "admin"
     );
 
-    // Fallback hardcoded admin if database does not contain it or json-server is not populated
-    if (!admin && email.toLowerCase().trim() === "admin@athletix.com" && password === "Admin@123") {
+    // Fallback admin credentials
+    if (
+      !admin &&
+      email.toLowerCase().trim() === "admin@athletix.com" &&
+      password === "Admin@123"
+    ) {
       return {
         id: "1",
         name: "AthletiX Admin",
@@ -29,14 +38,15 @@ export const loginAdmin = async (email, password) => {
       throw new Error("Invalid admin email or password");
     }
 
-    // Never store the password in the browser session.
     const adminDetails = { ...admin };
     delete adminDetails.password;
 
     return adminDetails;
   } catch (error) {
-    // If backend isn't running or endpoint fails, check fallback credentials
-    if (email.toLowerCase().trim() === "admin@athletix.com" && password === "Admin@123") {
+    if (
+      email.toLowerCase().trim() === "admin@athletix.com" &&
+      password === "Admin@123"
+    ) {
       return {
         id: "1",
         name: "AthletiX Admin",
@@ -46,7 +56,9 @@ export const loginAdmin = async (email, password) => {
     }
 
     if (error.response) {
-      throw new Error("Unable to connect to the admin service", { cause: error });
+      throw new Error("Unable to connect to the admin service", {
+        cause: error,
+      });
     }
 
     throw error;
@@ -74,6 +86,7 @@ export const createAdminProduct = async (productData) => {
     id: productData.id || String(Date.now()),
     price: Number(productData.price) || 0,
   };
+
   const response = await api.post("/products", payload);
   return response.data;
 };
@@ -84,6 +97,7 @@ export const updateAdminProduct = async (id, productData) => {
     ...productData,
     price: Number(productData.price) || 0,
   };
+
   const response = await api.put(`/products/${id}`, payload);
   return response.data;
 };
@@ -102,13 +116,27 @@ export const getAdminOrders = async () => {
   return response.data;
 };
 
+// Fetch all orders for calculating user spending
+export const getAllOrders = async () => {
+  try {
+    const response = await api.get("/orders");
+
+    return Array.isArray(response.data)
+      ? response.data
+      : [];
+  } catch (error) {
+    console.error("Error fetching orders:", error);
+    throw error;
+  }
+};
+
 // Fetch single order
 export const getAdminOrderById = async (id) => {
   const response = await api.get(`/orders/${id}`);
   return response.data;
 };
 
-// Update order status (Placed, Shipped, Delivered, Cancelled)
+// Update order status
 export const updateAdminOrderStatus = async (id, status) => {
   const response = await api.patch(`/orders/${id}`, { status });
   return response.data;
@@ -130,6 +158,9 @@ export const getAdminUserById = async (id) => {
 
 // Toggle user block status
 export const toggleBlockUser = async (id, isBlocked) => {
-  const response = await api.patch(`/users/${id}`, { isBlocked });
+  const response = await api.patch(`/users/${id}`, {
+    isBlocked,
+  });
+
   return response.data;
 };

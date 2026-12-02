@@ -19,7 +19,9 @@ export const getUserOrders = async (userIdentifier) => {
 
   try {
     const response = await api.get("/orders");
-    const allOrders = Array.isArray(response.data) ? response.data : [];
+    const allOrders = Array.isArray(response.data)
+      ? response.data
+      : [];
 
     const idStr = String(
       typeof userIdentifier === "object"
@@ -34,9 +36,17 @@ export const getUserOrders = async (userIdentifier) => {
     ).toLowerCase();
 
     return allOrders.filter((order) => {
-      const orderUserId = String(order.userId || "").toLowerCase();
+      const orderUserId = String(
+        order.userId ?? order.user_id ?? order.user?.id ?? ""
+      ).toLowerCase();
+
       const orderEmail = String(
-        order.email || order.customer?.email || ""
+        order.email ??
+        order.userEmail ??
+        order.customerEmail ??
+        order.customer?.email ??
+        order.user?.email ??
+        ""
       ).toLowerCase();
 
       return (
