@@ -4,8 +4,10 @@ import { toast } from "react-toastify";
 import { getAdminProducts, getAdminOrders, getAdminUsers } from "../../services/admin/adminService";
 import formatPrice from "../../utils/formatPrice";
 import Loader from "../../components/Loader";
+import { useNavigate } from "react-router-dom";
 
 function AdminDashboard() {
+  const navigate = useNavigate();
   const [loading, setLoading] = useState(true);
   const [stats, setStats] = useState({
     productsCount: 0,
